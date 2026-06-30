@@ -17,6 +17,10 @@ module "cocktails_storage_account" {
     {
       name                  = "cocktails"
       container_access_type = "blob"
+    },
+    {
+      name                  = "files"
+      container_access_type = "blob"
     }
   ]
 
