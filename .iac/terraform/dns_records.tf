@@ -80,7 +80,9 @@ module "cocktails_dns_apex_txt_records" {
 
   values = [
     "v=spf1 include:zohomail.com ~all",
-    "google-site-verification=w4YM0OPjGK14u7y6xPLc4w5TW6k3U2V3YLsY5cI0paQ"
+    "google-site-verification=w4YM0OPjGK14u7y6xPLc4w5TW6k3U2V3YLsY5cI0paQ",
+    "pinterest-site-verification=61417039ce2961e026182dc0c7248a64",
+    "facebook-domain-verification=gy91acmlyy1l2ty6wxnqpyhesxx2lx"
   ]
 }
 
