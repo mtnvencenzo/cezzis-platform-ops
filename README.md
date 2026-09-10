@@ -54,6 +54,22 @@ kubectl apply -k .iac/k8s
 
 If you need to expose Azure Container Registry pull credentials or Azure service principal credentials into the namespace, use the same secret-creation workflow documented by the platform team for the target environment before syncing workloads.
 
+### Creating The `azure-sp-credentials` Secret
+
+`cezzis-prm-secret-store.yml` and `shared-prm-secret-store.yml` both authenticate to their Azure Key Vaults using an `azure-sp-credentials` Secret in the `cezzis` namespace. This Secret is intentionally not checked into this repo and must be created manually on each cluster before ArgoCD can sync the ExternalSecrets successfully.
+
+The service principal used here is the "Cezzis Platform On-Premises" SP (its object ID is the `cezzis_platform_onprem_service_principal_object_id` Terraform variable), which already has `Get`/`List` key and secret permissions on both Key Vaults via `.iac/terraform/shared_keyvault_policies.tf`.
+
+Create the Secret with that SP's app (client) ID and client secret, exported as `AZURE_CEZZIS_ONPREM_APPREG_CLIENTID` and `AZURE_CEZZIS_ONPREM_APPREG_SECRET` in your shell:
+
+```bash
+kubectl -n cezzis create secret generic azure-sp-credentials \
+  --from-literal=client-id="$AZURE_CEZZIS_ONPREM_APPREG_CLIENTID" \
+  --from-literal=client-secret="$AZURE_CEZZIS_ONPREM_APPREG_SECRET"
+```
+
+If the Secret is missing or the client secret has expired, ArgoCD sync will fail with `unable to create client` on the SecretStores and `could not get secret data from provider` on the ExternalSecrets. Once a valid Secret is in place, ArgoCD's `selfHeal` will pick it up automatically without needing to re-run `kubectl apply`.
+
 ## Shared Terraform For Production
 
 The Terraform configuration under `.iac/terraform` manages the shared Azure layer for the platform. Based on the current files, that includes resources such as:
@@ -161,6 +177,13 @@ If an ArgoCD application is stuck deleting because of finalizers, a common recov
 ```bash
 kubectl patch application/<appname> --type json --patch='[{"op":"remove","path":"/metadata/finalizers"}]' -n argocd
 ```
+
+If SecretStores keep failing with `unable to create client` even after creating the `azure-sp-credentials` Secret, the External Secrets Operator may not re-validate automatically since it only reconciles a `SecretStore` on spec changes or its own resync interval, not when the referenced Secret appears later. Force a reconcile by touching the SecretStore:
+
+```bash
+kubectl -n cezzis annotate secretstore cezzis-prm-secret-store shared-prm-secret-store force-sync="$(date +%s)" --overwrite
+```
+
 
 ## License
 
