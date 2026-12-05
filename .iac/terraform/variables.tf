@@ -69,14 +69,26 @@ variable "include_apex_domain_records" {
   default = false
 }
 
+variable "include_login_frontdoor_domain" {
+  type        = bool
+  description = "When true, create the login.cezzis.com Front Door custom domain and its DNS validation record so Zitadel can be served on it. The login CNAME is unchanged."
+  default     = false
+}
+
+variable "login_dns_points_to_frontdoor" {
+  type        = bool
+  description = "When true, the login CNAME points at Front Door (Zitadel) instead of the Auth0 custom domain. This is the Auth0 cutover switch."
+  default     = false
+}
+
 variable "auth0_custom_domain_cname" {
   type        = string
   description = "Auth0 custom domain (e.g., ...auth0.com)"
 }
 
-variable "auth0_custom_domain_subdomain" {
+variable "login_subdomain" {
   type        = string
-  description = "Auth0 custom domain (e.g., login)"
+  description = "Subdomain of cezzis.com that serves login (e.g., login)"
 }
 
 variable "antiforgery_token_issuer" {

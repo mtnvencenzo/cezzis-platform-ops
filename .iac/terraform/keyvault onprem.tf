@@ -145,6 +145,38 @@ module "keyvault_onprem" {
       }
     },
     {
+      name  = "zitadel-masterkey"
+      value = "n/a"
+      tags = {
+        Application = var.domain
+        Environment = "prm"
+      }
+    },
+    {
+      name  = "zitadel-login-cookie-secret"
+      value = "n/a"
+      tags = {
+        Application = var.domain
+        Environment = "prm"
+      }
+    },
+    {
+      name  = "zitadel-admin-password"
+      value = "n/a"
+      tags = {
+        Application = var.domain
+        Environment = "prm"
+      }
+    },
+    {
+      name  = "zitadel-postgres-user-password"
+      value = "n/a"
+      tags = {
+        Application = var.domain
+        Environment = "prm"
+      }
+    },
+    {
       name  = "cocktails-api-cezzis-com-subscription-primary-key"
       value = "n/a"
       tags = {

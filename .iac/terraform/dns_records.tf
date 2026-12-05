@@ -1,5 +1,6 @@
 # =====================================================
-# CNAME RECORD FOR AUTH0 CUSTOM DOMAIN login.cezzis.com
+# CNAME RECORD FOR login.cezzis.com
+# Points at the Auth0 custom domain until login_dns_points_to_frontdoor is set, then at Front Door (Zitadel)
 # =====================================================
 module "login_cname_record" {
   source = "git::ssh://git@github.com/mtnvencenzo/Terraform-Modules.git//modules/dns-sub-domain-record"
@@ -10,8 +11,8 @@ module "login_cname_record" {
   }
 
   ttl                           = 300
-  sub_domain                    = var.auth0_custom_domain_subdomain
-  record_fqdn                   = var.auth0_custom_domain_cname
+  sub_domain                    = var.login_subdomain
+  record_fqdn                   = var.login_dns_points_to_frontdoor ? data.azurerm_cdn_frontdoor_endpoint.global_shared_cdn_endpoint.host_name : var.auth0_custom_domain_cname
   custom_domain_verification_id = "random-string" # Not used for CNAME but required by module interface
 
   tags = local.tags
@@ -113,6 +114,19 @@ resource "azurerm_dns_txt_record" "frontdoor_www_validation" {
 
   record {
     value = azurerm_cdn_frontdoor_custom_domain.www_cezzis[0].validation_token
+  }
+}
+
+resource "azurerm_dns_txt_record" "frontdoor_login_validation" {
+  count               = var.include_login_frontdoor_domain ? 1 : 0
+  name                = "_dnsauth.${var.login_subdomain}"
+  zone_name           = data.azurerm_dns_zone.cezzis_dns_zone.name
+  resource_group_name = data.azurerm_dns_zone.cezzis_dns_zone.resource_group_name
+  ttl                 = 3600
+  tags                = local.tags
+
+  record {
+    value = azurerm_cdn_frontdoor_custom_domain.login_cezzis[0].validation_token
   }
 }
 

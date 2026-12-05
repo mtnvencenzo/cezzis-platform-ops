@@ -26,6 +26,20 @@ resource "azurerm_cdn_frontdoor_custom_domain" "www_cezzis" {
   }
 }
 
+# Zitadel (cezzis-com-cocktails-auth) serves login.cezzis.com. Its Front Door routes live in that repo and
+# reference this domain by name, so no association is needed here.
+resource "azurerm_cdn_frontdoor_custom_domain" "login_cezzis" {
+  count                    = var.include_login_frontdoor_domain ? 1 : 0
+  name                     = "cd-login-cezzis"
+  cdn_frontdoor_profile_id = data.azurerm_cdn_frontdoor_profile.global_shared_cdn.id
+  dns_zone_id              = data.azurerm_dns_zone.cezzis_dns_zone.id
+  host_name                = "${var.login_subdomain}.cezzis.com"
+
+  tls {
+    certificate_type = "ManagedCertificate"
+  }
+}
+
 # =====================================================
 # CUSTOM DOMAIN ASSOCIATIONS
 # =====================================================
