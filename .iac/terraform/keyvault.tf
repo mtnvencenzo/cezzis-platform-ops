@@ -90,6 +90,14 @@ module "aca_cocktails_api" {
       }
     },
     {
+      name  = "zitadel-accounts-management-client-secret"
+      value = "n/a"
+      tags = {
+        Application = var.domain
+        Environment = var.environment
+      }
+    },
+    {
       name  = "recaptcha-site-key"
       value = "n/a"
       tags = {

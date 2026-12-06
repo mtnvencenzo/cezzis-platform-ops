@@ -89,6 +89,14 @@ module "keyvault_onprem" {
       }
     },
     {
+      name  = "zitadel-accounts-management-client-secret"
+      value = "n/a"
+      tags = {
+        Application = var.domain
+        Environment = "prm"
+      }
+    },
+    {
       name  = "recaptcha-site-key"
       value = "n/a"
       tags = {
