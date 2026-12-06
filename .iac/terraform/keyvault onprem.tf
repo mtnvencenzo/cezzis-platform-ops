@@ -193,6 +193,14 @@ module "keyvault_onprem" {
       }
     },
     {
+      name  = "turnstile-secret-key"
+      value = "n/a"
+      tags = {
+        Application = var.domain
+        Environment = "prm"
+      }
+    },
+    {
       name  = "cocktails-api-cezzis-com-subscription-primary-key"
       value = "n/a"
       tags = {
