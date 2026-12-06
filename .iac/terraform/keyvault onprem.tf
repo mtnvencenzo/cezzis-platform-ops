@@ -137,7 +137,7 @@ module "keyvault_onprem" {
       }
     },
     {
-      name  = "auth0-cookie-secret"
+      name  = "auth-cookie-secret"
       value = "n/a"
       tags = {
         Application = var.domain
