@@ -153,6 +153,14 @@ module "keyvault_onprem" {
       }
     },
     {
+      name  = "zitadel-web-client-secret"
+      value = "n/a"
+      tags = {
+        Application = var.domain
+        Environment = "prm"
+      }
+    },
+    {
       name  = "zitadel-masterkey"
       value = "n/a"
       tags = {
