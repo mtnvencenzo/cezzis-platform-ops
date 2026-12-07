@@ -6,3 +6,4 @@ resources:
   - cezzis-prm-secret-store.yml
   - shared-prm-secret-store.yml
   - external-secrets-dapr-tokens.yml
+  - coredns-custom.yml

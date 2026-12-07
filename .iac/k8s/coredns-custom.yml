@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: coredns-custom
+  namespace: kube-system
+  labels:
+    app.kubernetes.io/part-of: cezzis
+data:
+  # The local Zitadel's public host resolves to 127.0.0.1 (sslip.io), which inside a pod is the pod itself. Send it to
+  # the ingress controller instead so pods can reach Zitadel (token keys, token exchange) by the same host the issuer
+  # carries. The Host header is unchanged, so the ingress still routes it to Zitadel.
+  zitadel.override: |
+    rewrite name cezzis-login.127.0.0.1.sslip.io traefik.kube-system.svc.cluster.local
