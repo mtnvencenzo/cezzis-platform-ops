@@ -14,7 +14,7 @@ At a high level, this repository owns:
 - observability dashboard exports and related artifacts
 - architecture diagrams and supporting solution documentation
 - AI model assets used for platform-adjacent workflows
-- GitHub Actions and Copilot configuration that support safe operations work in this repo
+- GitHub Actions, Copilot, and Cline configuration that support safe operations work in this repo
 
 ## Architecture Overview
 
@@ -31,7 +31,8 @@ The diagram below is the current high-level view of the cezzis.com platform and 
 - `.observability/`: exported dashboards and observability assets
 - `.ai/models/`: AI model and prompt artifacts, including Ollama modelfiles
 - `.github/workflows/`: CI/CD workflow callers for Terraform validation and deployment
-- `.github/`: Copilot instructions, hooks, and skills for working safely in this repo
+- `.github/`: agent instructions (with `copilot-instructions.md` symlinked to it), scoped instructions, hooks, and skills for working safely in this repo
+- `.clinerules/`, `.cline/`, `.cursorrules`: Cline rules and hook wrappers; the hook wrappers delegate to `.github/hooks/scripts/policy_hook.py` so every Cline surface enforces the same policy
 - `cezzis-com.drawio` and `cezzis-com.drawio.svg`: solution diagrams used as operational references
 
 ## Kubernetes And ArgoCD Assets

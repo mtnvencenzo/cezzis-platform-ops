@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Cline workspace hook (PostToolUse): repository tool-call policy reminders.
+# Thin wrapper - the policy lives in .github/hooks/scripts/policy_hook.py so
+# every Cline surface (extension, CLI, SDK) enforces the same rules.
+#
+# Note: the wrapper resolves the repo root from $0 (the hook file's own path),
+# NOT from BASH_SOURCE. Under bash < 5.1, BASH_SOURCE is empty when the hook
+# is exec'd directly (shebang), which broke the wrapper previously.
+set -euo pipefail
+# Resolve the repo root by walking up from this script (which may itself be a
+# symlink, e.g. .cline/hooks/PostToolUse.sh) until the repo root (.git) is
+# found, so the wrapper works from any hook directory. Do not use BASH_SOURCE
+# here: under bash < 5.1 it is empty when the hook is exec'd directly (shebang).
+dir="$(cd "$(dirname "$0")" && pwd)"
+while [ "$dir" != "/" ] && [ ! -e "$dir/.git" ]; do
+  dir="$(dirname "$dir")"
+done
+exec python3 "$dir/.github/hooks/scripts/policy_hook.py" postToolUse
