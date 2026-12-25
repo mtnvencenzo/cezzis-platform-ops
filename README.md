@@ -132,7 +132,7 @@ Changes to Terraform structure, environment inputs, secrets, or backend coordina
 
 This repo also contains operational artifacts beyond deployment manifests and Terraform:
 
-- `.observability/elastic/`: exported Elastic dashboards
+- `.observability/elastic/`: exported Elastic dashboards, including `app-logs-dashboard.ndjson` for the shared app-log pipeline (app exceptions plus account login and registration events). Import it through Kibana Stack Management > Saved Objects > Import
 - `.observability/openobserve/`: exported OpenObserve dashboards
 - `.ai/models/qwen2.5-coder:32b-instruct-q6_K/Mixology.Modelfile`: an Ollama modelfile used for mixology-oriented AI behavior
 - top-level Draw.io assets for platform architecture documentation
