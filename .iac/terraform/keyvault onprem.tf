@@ -44,6 +44,22 @@ module "keyvault_onprem" {
     {
       name  = "cezzis-cloud-sync-onprem-topic-send-secondary-key"
       value = azurerm_servicebus_topic_authorization_rule.cezzis_onprem_cloud_sync_topic_send.secondary_key
+    },
+    {
+      name  = "app-exceptions-onprem-queue-listen-primary-key"
+      value = azurerm_servicebus_queue_authorization_rule.app_exceptions_onprem_listen.primary_key
+    },
+    {
+      name  = "app-exceptions-onprem-queue-listen-secondary-key"
+      value = azurerm_servicebus_queue_authorization_rule.app_exceptions_onprem_listen.secondary_key
+    },
+    {
+      name  = "account-auth-events-onprem-queue-listen-primary-key"
+      value = azurerm_servicebus_queue_authorization_rule.account_auth_events_onprem_listen.primary_key
+    },
+    {
+      name  = "account-auth-events-onprem-queue-listen-secondary-key"
+      value = azurerm_servicebus_queue_authorization_rule.account_auth_events_onprem_listen.secondary_key
     }
   ]
 

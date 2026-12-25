@@ -81,7 +81,7 @@ The Terraform configuration under `.iac/terraform` manages the shared Azure laye
 - DNS records
 - Key Vault resources and access policies
 - Storage Account resources
-- Service Bus namespaces and topics
+- Service Bus namespaces and topics, including the shared `app-logs` topic (`servicebus-app-logs.tf`) that apps publish exceptions and account auth events to. Subscriptions forward by message label to two on-prem queues (`app-exceptions-onprem` for `app.exception`, `account-auth-events-onprem` for `account.login.succeeded` and `account.registered`), which CloudSync reads and re-emits as OTel log records toward Elastic. The listen keys are published to the on-prem Key Vault
 - supporting shared configuration, providers, locals, and environment values
 
 The current Terraform configuration uses:
