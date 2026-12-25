@@ -51,7 +51,7 @@ module "servicebus_app_exceptions_onprem_subscription" {
 
   topic_id            = module.servicebus_app_logs_topic.id
   forward_to          = module.servicebus_app_exceptions_onprem_queue.name
-  name_discriminator  = "app-exceptions-onprem"
+  name_discriminator  = "app-exceptions"
   sub                 = var.sub
   region              = var.region
   environment         = var.environment
@@ -115,7 +115,7 @@ module "servicebus_account_auth_events_onprem_subscription" {
 
   topic_id            = module.servicebus_app_logs_topic.id
   forward_to          = module.servicebus_account_auth_events_onprem_queue.name
-  name_discriminator  = "account-auth-events-onprem"
+  name_discriminator  = "auth-events"
   sub                 = var.sub
   region              = var.region
   environment         = var.environment
